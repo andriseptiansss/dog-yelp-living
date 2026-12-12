@@ -1,28 +1,21 @@
-#!/usr/bin/env python3
-"""Dog's Yelp review of living with its owner, gate 1-199 chars.
+"""Dog reviews living with you, Yelp style, one line. Gate: 199 max."""
 
-Rating up front, one real complaint (dinner 40 minutes late), and
-the dog is obviously coming back anyway. First draft stopped at the
-warm couch, added the "back tomorrow" bit, that is the review part.
-"""
 import os
 from pathlib import Path
 
-REVIEW = (
-    "2 stars. dinner's 40 minutes late again and he calls it a schedule. "
-    "couch spot's still warm though, i'll be back tomorrow"
-)
-CAP = 199
+TEXT = "2 stars. dinner's 40 minutes late again and he calls it a schedule. couch spot's still warm though, i'll be back tomorrow"
+LIMIT = 199
 
 
 def main() -> None:
-    if not (1 <= len(REVIEW) <= CAP) or "\n" in REVIEW:
-        raise SystemExit(f"review is {len(REVIEW)} chars, cap {CAP}")
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_text(REVIEW, encoding="utf-8")
-    print(REVIEW)
-    print(f"chars: {len(REVIEW)}")
+    count = len(TEXT)
+    if count > LIMIT:
+        raise SystemExit(f"review is {count} chars, gate is {LIMIT}")
+    out = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "entry.txt").write_text(TEXT + "\n", encoding="utf-8")
+    print(TEXT)
+    print(count, "characters")
 
 
 if __name__ == "__main__":
